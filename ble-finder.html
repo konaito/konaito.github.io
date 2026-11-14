@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Bluetooth距離ファインダー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f3; --card:#ffffff; --card2:#eef2ee; --ink:#14211c; --muted:#5b6b62; --line:#dde5de;
+  --accent:#0a7a5c; --accent-ink:#ffffff; --radar-bg:#0b1f1a; --radar-line:#1e4d3f; --radar-glow:#2ee6a8;
+  --hot:#d93a2b; --warm:#e07b12; --cool:#2563eb; --good:#0a7a5c;
+  --shadow:0 10px 30px rgba(20,33,28,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1512; --card:#18211d; --card2:#1f2a25; --ink:#edf4ef; --muted:#9db0a4; --line:#2a3831; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-tap-highlight-color:transparent}
+button,[role="button"],select,input{font:inherit}
+button{min-height:48px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+h1{font-size:26px;line-height:1.25;margin:0;font-weight:900;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+.badge{flex-shrink:0;font-size:12px;font-weight:800;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.badge.ok{color:var(--good);border-color:var(--good)}
+.badge.ng{color:var(--hot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.radarCard{padding:14px 14px 16px;background:var(--radar-bg);color:#eafff5;border:none;overflow:hidden}
+.radarTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.devName{font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.devSub{font-family:"IBM Plex Mono",monospace;font-size:11px;opacity:.75}
+.liveDot{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.liveDot i{width:9px;height:9px;border-radius:50%;background:#64746b;display:block}
+.liveDot.on i{background:var(--radar-glow);box-shadow:0 0 0 6px rgba(46,230,168,.18);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,230,168,.35)}100%{box-shadow:0 0 0 10px rgba(46,230,168,0)}}
+.radarWrap{position:relative;width:min(82vw,340px);aspect-ratio:1;margin:14px auto 6px}
+canvas#radar{width:100%;height:100%;display:block}
+.centerRead{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.centerRead>*{background:rgba(11,31,26,.86);padding:2px 12px;border-radius:10px}
+.centerRead>.distNum{padding:4px 16px}
+.distNum{font-family:"IBM Plex Mono",monospace;font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.distNum span{font-size:20px;font-weight:500}
+.distLabel{margin-top:6px;font-weight:900;font-size:15px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(4px)}
+.rssiLine{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.85;margin-top:8px}
+.trend{margin-top:4px;font-size:13px;font-weight:800}
+.meter{height:10px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin:12px 4px 6px}
+.meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#2ee6a8,#facc15,#ef4444);transition:width .4s}
+.meterLabels{display:flex;justify-content:space-between;font-size:11px;opacity:.7;padding:0 4px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:none;border-radius:14px;padding:13px 14px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+.btnPrimary{background:var(--accent);color:var(--accent-ink);grid-column:1/-1;font-size:17px;padding:16px}
+.btnPrimary:active{transform:scale(.99)}
+.btnSub{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btnSub[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted)}
+.alert{border-radius:14px;padding:12px 13px;font-size:13.5px;line-height:1.7;margin-bottom:14px;border:1px solid}
+.alert.warn{background:#fff7e6;color:#6b4a00;border-color:#f2d492}
+.alert.info{background:var(--card);border-color:var(--line)}
+@media(prefers-color-scheme:dark){.alert.warn{background:#2a2110;color:#f5d48a;border-color:#5a4512}}
+.alert b{font-weight:900}
+.alert a{color:inherit;text-decoration:underline}
+h2{font-size:17px;margin:0 0 10px;font-weight:900}
+h3{font-size:14px;margin:16px 0 6px;font-weight:900}
+canvas#chart{width:100%;height:92px;display:block;background:var(--card2);border-radius:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:none}
+.row label{font-weight:700;font-size:14px}
+.row .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+input[type=range]{width:150px;accent-color:var(--accent);min-height:36px}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-weight:700}
+ol.steps{margin:0;padding-left:20px;font-size:14.5px}
+ol.steps li{margin:7px 0}
+.kbd{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--card2);border:1px solid var(--line);border-bottom-width:2px;padding:2px 6px;border-radius:6px;word-break:break-all}
+details{border-top:1px solid var(--line);padding:10px 0}
+details summary{font-weight:900;cursor:pointer;min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin-right:6px;vertical-align:middle}
+.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+.log{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:#0b1f1a;color:#a7f3d0;border-radius:12px;padding:10px 12px;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+@media(min-width:640px){ h1{font-size:30px} .controls{grid-template-columns:1fr 1fr 1fr} .btnPrimary{grid-column:1/-1} }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Bluetooth距離ファインダー<small>つながってるのに見つからない端末を、電波の強さで探す</small></h1>
+    <div class="badge" id="supportBadge">確認中…</div>
+  </div>
+
+  <div class="alert warn" id="supportAlert" style="display:none"></div>
+
+  <!-- RADAR -->
+  <section class="card radarCard" aria-label="レーダー">
+    <div class="radarTop">
+      <div style="min-width:0">
+        <div class="devName" id="devName">まだデバイスを選んでいません</div>
+        <div class="devSub" id="devSub">下のボタンから探したい端末を選んでください</div>
+      </div>
+      <div class="liveDot" id="liveDot"><i></i><span id="liveText">待機中</span></div>
+    </div>
+
+    <div class="radarWrap">
+      <canvas id="radar" width="680" height="680"></canvas>
+      <div class="centerRead">
+        <div class="distNum" id="distNum">—<span> m</span></div>
+        <div class="distLabel" id="distLabel">デバイス未選択</div>
+        <div class="rssiLine" id="rssiLine">RSSI — dBm</div>
+        <div class="trend" id="trend"></div>
+      </div>
+    </div>
+
+    <div class="meter"><i id="meterFill"></i></div>
+    <div class="meterLabels"><span>遠い・弱い</span><span>近い・強い</span></div>
+  </section>
+
+  <div class="controls" style="margin-bottom:14px">
+    <button class="btn btnPrimary" id="btnPick">📡 デバイスを選んで探す</button>
+    <button class="btn btnSub" id="btnStop" disabled>■ 停止</button>
+    <button class="btn btnSub" id="btnSound" aria-pressed="false">🔔 音で知らせる：OFF</button>
+    <button class="btn btnSub" id="btnDemo" aria-pressed="false">▶ デモで動きを見る</button>
+  </div>
+
+  <section class="card">
+    <h2>信号の履歴</h2>
+    <canvas id="chart" width="680" height="184"></canvas>
+    <p class="note" style="margin:8px 0 0">上に伸びるほど電波が強い＝近い可能性が高いです。歩きながら、このグラフが上がる方向へ進んでください。数値は目安で、壁・金属・人体で大きくぶれます。</p>
+  </section>
+
+  <section class="card">
+    <h2>探し方のコツ</h2>
+    <ol class="steps">
+      <li><b>ゆっくり歩く。</b>1か所で3〜5秒止まって数値が安定するのを待つ。速く動くと数字が遅れてついてきます。</li>
+      <li><b>スマホを体の前で水平に。</b>体が電波を遮ります。同じ場所でゆっくり1回転して、いちばん強くなる向きを確認。</li>
+      <li><b>「音」をONにすると楽。</b>近づくほどピッ、ピッの間隔が短くなります。目を見なくても探せます。</li>
+      <li><b>1mを切ったら手探りゾーン。</b>ソファの隙間、バッグの中、服のポケット、充電ケーブルの陰を。</li>
+    </ol>
+
+    <h3><span class="tag">XIAOMI</span>Smart Band を探している場合</h3>
+    <p class="note" style="color:var(--ink);font-size:14px">スクショの <b>Xiaomi Smart Band 10</b> のようなバンドは、本体から音が出ません。Mi Fitness アプリ内にバンドを振動させる項目がある場合もありますが、<b>アプリのバージョンや機種によっては表示されないこともあります</b>（無い場合は無理に探さなくて大丈夫です）。基本はこのページで部屋と距離まで絞り、最後は手探りで確定させてください。なお Smart Band は省電力のため電波が弱めで、更新もゆっくりです。10秒くらい同じ場所で様子を見てください。</p>
+  </section>
+
+  <section class="card">
+    <h2>精度の調整</h2>
+    <div class="row">
+      <label for="envSel">環境</label>
+      <select id="envSel">
+        <option value="1.8">広い・見通しがいい</option>
+        <option value="2.0" selected>普通の部屋</option>
+        <option value="2.7">壁・家具が多い</option>
+        <option value="3.2">バッグ／ポケットの中</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="txRange">基準信号（1m地点）</label>
+      <span style="display:flex;align-items:center;gap:8px"><input type="range" id="txRange" min="-75" max="-45" step="1" value="-59"><span class="val" id="txVal">-59 dBm</span></span>
+    </div>
+    <p class="note" style="margin:6px 0 0">距離は <span class="kbd">距離 = 10 ^ ((基準 − RSSI) ÷ (10 × 環境係数))</span> で推定しています。端末を実際に1mの距離に置けるなら、そのときのRSSIに基準を合わせると精度が上がります。</p>
+
+    <details>
+      <summary>RSSIが取れない・一覧に出てこないとき</summary>
+      <ul>
+        <li><b>このページは Android / PC の Chrome・Edge が必要</b>です。iPhoneのSafariでは Web Bluetooth 自体が使えません。</li>
+        <li>すでにOSと接続中の端末は一覧に出にくいことがあります。その場合は一度Bluetooth設定で「接続を解除」してから選び直すか、端末の広告（アドバタイズ）を出すためにアプリを開いてください。</li>
+        <li>連続でRSSIを取る機能（watchAdvertisements）は実験的機能です。取れない場合は Chrome のアドレスバーに <span class="kbd">chrome://flags/#enable-experimental-web-platform-features</span> を開いて Enabled にし、Chromeを再起動してください。</li>
+        <li>位置情報の権限を求められたら許可してください。AndroidではBluetoothスキャンに必要です。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>ログ</summary>
+      <div class="log" id="log">起動しました。\n</div>
+    </details>
+  </section>
+
+  <p class="footer">距離は電波強度からの推定値です。1〜3mの範囲では比較的当たりますが、<br>それ以上では「遠い／近い」の目安として使ってください。</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var badge=$("supportBadge"), alertBox=$("supportAlert");
+var logEl=$("log");
+function log(m){ logEl.textContent += m+"\n"; logEl.scrollTop=logEl.scrollHeight; }
+
+// --- Support check ---
+var hasBT = !!navigator.bluetooth;
+if(hasBT){ badge.textContent="✓ Bluetooth対応ブラウザ"; badge.classList.add("ok"); }
+else{
+  badge.textContent="✕ 非対応ブラウザ"; badge.classList.add("ng");
+  alertBox.style.display="block";
+  alertBox.innerHTML="<b>このブラウザでは Bluetooth を使えません。</b><br>Android または PC の <b>Chrome / Edge</b> でこのページを開いてください（iPhoneのSafariは Web Bluetooth 非対応です）。下の「デモで動きを見る」で、探すときの画面の動きだけは確認できます。";
+  $("btnPick").disabled=true;
+}
+
+// --- State ---
+var device=null, watching=false, demoMode=false, demoTimer=null;
+var history=[]; // {t, rssi}
+var smoothed=null, prevSmoothed=null, lastTrendAt=0;
+var txPower=-59, pathN=2.0;
+var audioCtx=null, soundOn=false, beepTimer=null, lastBeepDist=null;
+var wakeLock=null;
+
+function calcDistance(rssi){
+  var d=Math.pow(10,(txPower-rssi)/(10*pathN));
+  return Math.max(0.2, Math.min(40,d));
+}
+function labelFor(d, rssi){
+  if(rssi==null) return {t:"デバイス未選択",c:"#fff"};
+  if(d<0.8) return {t:"🔥 すぐそば！ 手の届く範囲",c:"#f87171"};
+  if(d<1.8) return {t:"かなり近い — この辺り",c:"#fb923c"};
+  if(d<3.5) return {t:"近い — 同じ部屋の可能性大",c:"#facc15"};
+  if(d<7) return {t:"部屋の中くらい",c:"#2ee6a8"};
+  if(d<14) return {t:"まだ遠い",c:"#7dd3fc"};
+  return {t:"遠い — 電波の届くギリギリ",c:"#94a3b8"};
+}
+
+// --- Radar drawing ---
+var rc=$("radar"), rctx=rc.getContext("2d");
+var sweep=0, blipDist=null;
+function drawRadar(){
+  var W=rc.width,H=rc.height,cx=W/2,cy=H/2,R=W/2-14;
+  rctx.clearRect(0,0,W,H);
+  rctx.fillStyle="#0b1f1a"; rctx.fillRect(0,0,W,H);
+  // rings: 1m,3m,5m,10m on log scale
+  var rings=[{m:1},{m:3},{m:5},{m:10}];
+  function distToR(d){ // log map: 0.3m -> 12%R, 15m -> 100%R
+    var t=(Math.log10(Math.max(0.3,d))-Math.log10(0.3))/(Math.log10(15)-Math.log10(0.3));
+    return Math.max(0.08,Math.min(1,t))*R;
+  }
+  rctx.strokeStyle="rgba(46,230,168,.28)"; rctx.lineWidth=2;
+  rings.forEach(function(r){
+    var rr=distToR(r.m);
+    rctx.beginPath(); rctx.arc(cx,cy,rr,0,Math.PI*2); rctx.stroke();
+    rctx.fillStyle="rgba(234,255,245,.65)"; rctx.font="700 22px 'IBM Plex Mono',monospace";
+    rctx.fillText(r.m+"m", cx+6, cy-rr+24);
+  });
+  rctx.strokeStyle="rgba(46,230,168,.14)";
+  rctx.beginPath(); rctx.moveTo(cx-R,cy); rctx.lineTo(cx+R,cy); rctx.stroke();
+  rctx.beginPath(); rctx.moveTo(cx,cy-R); rctx.lineTo(cx,cy+R); rctx.stroke();
+  // center dot
+  rctx.fillStyle="#eafff5"; rctx.beginPath(); rctx.arc(cx,cy,7,0,Math.PI*2); rctx.fill();
+  rctx.fillStyle="rgba(234,255,245,.8)"; rctx.font="700 20px sans-serif"; rctx.textAlign="center";
+  rctx.fillText("あなた", cx, cy+34); rctx.textAlign="left";
+  // sweep
+  if(watching||demoMode){
+    sweep+=0.022;
+    var grad=rctx.createConicGradient ? rctx.createConicGradient(sweep,cx,cy) : null;
+    if(grad){
+      grad.addColorStop(0,"rgba(46,230,168,.35)"); grad.addColorStop(0.12,"rgba(46,230,168,0)"); grad.addColorStop(1,"rgba(46,230,168,0)");
+      rctx.fillStyle=grad; rctx.beginPath(); rctx.moveTo(cx,cy); rctx.arc(cx,cy,R,0,Math.PI*2); rctx.fill();
+    }
+    rctx.strokeStyle="rgba(46,230,168,.9)"; rctx.lineWidth=3;
+    rctx.beginPath(); rctx.moveTo(cx,cy); rctx.lineTo(cx+Math.cos(sweep)*R, cy+Math.sin(sweep)*R); rctx.stroke();
+  }
+  // blip for target (fixed angle -50deg for readability, radius = distance)
+  if(blipDist!=null){
+    var br=distToR(blipDist), ang=-0.9;
+    var bx=cx+Math.cos(ang)*br, by=cy+Math.sin(ang)*br;
+    var pulse=(Date.now()%1600)/1600;
+    rctx.strokeStyle="rgba(248,113,113,"+(1-pulse)+")"; rctx.lineWidth=3;
+    rctx.beginPath(); rctx.arc(bx,by,10+pulse*22,0,Math.PI*2); rctx.stroke();
+    rctx.fillStyle="#f87171"; rctx.beginPath(); rctx.arc(bx,by,11,0,Math.PI*2); rctx.fill();
+    rctx.fillStyle="#fff"; rctx.font="900 16px sans-serif"; rctx.textAlign="center"; rctx.fillText("!",bx,by+6); rctx.textAlign="left";
+  }
+  requestAnimationFrame(drawRadar);
+}
+requestAnimationFrame(drawRadar);
+
+// --- Chart ---
+var ch=$("chart"), cctx=ch.getContext("2d");
+function drawChart(){
+  var W=ch.width,H=ch.height; cctx.clearRect(0,0,W,H);
+  cctx.strokeStyle="rgba(128,128,128,.25)"; cctx.lineWidth=1;
+  [-40,-60,-80,-100].forEach(function(v){
+    var y=( (-40 - v)/60 )*(H-16)+8; // -40 top, -100 bottom
+    var yy=H-8-((v+100)/60)*(H-16);
+    cctx.beginPath(); cctx.moveTo(0,yy); cctx.lineTo(W,yy); cctx.stroke();
+    cctx.fillStyle=getComputedStyle(document.body).color; cctx.globalAlpha=.55;
+    cctx.font="20px 'IBM Plex Mono',monospace"; cctx.fillText(v+"",6,yy-4); cctx.globalAlpha=1;
+  });
+  if(history.length<2) return;
+  var now=Date.now(), span=60000;
+  cctx.strokeStyle="#0a7a5c"; cctx.lineWidth=3; cctx.beginPath();
+  var started=false;
+  history.forEach(function(p){
+    var x=W-((now-p.t)/span)*W; if(x<0) return;
+    var y=H-8-((Math.max(-105,Math.min(-35,p.rssi))+100)/70)*(H-16);
+    if(!started){cctx.moveTo(x,y);started=true}else{cctx.lineTo(x,y)}
+  });
+  cctx.stroke();
+}
+
+// --- UI update from RSSI ---
+function onRSSI(rssi, name){
+  var now=Date.now();
+  history.push({t:now,rssi:rssi});
+  history=history.filter(function(p){return now-p.t<65000});
+  smoothed = (smoothed==null)? rssi : smoothed*0.65 + rssi*0.35;
+  var d=calcDistance(smoothed);
+  blipDist=d;
+  var lab=labelFor(d, smoothed);
+  $("distNum").innerHTML = d.toFixed(d<3?1:0)+"<span> m</span>";
+  var dl=$("distLabel"); dl.textContent=lab.t; dl.style.color=lab.c;
+  $("rssiLine").textContent="RSSI "+Math.round(smoothed)+" dBm（生値 "+rssi+"）";
+  var pct=Math.max(0,Math.min(100,((smoothed+100)/60)*100));
+  $("meterFill").style.width=pct+"%";
+  // trend every 4s
+  if(now-lastTrendAt>4000){
+    if(prevSmoothed!=null){
+      var diff=smoothed-prevSmoothed;
+      var tr=$("trend");
+      if(diff>=3) tr.textContent="▲ 近づいています";
+      else if(diff<=-3) tr.textContent="▼ 遠ざかっています";
+      else tr.textContent="― あまり変わりません";
+      tr.style.color = diff>=3 ? "#2ee6a8" : (diff<=-3 ? "#f87171" : "#eafff5");
+    }
+    prevSmoothed=smoothed; lastTrendAt=now;
+  }
+  drawChart();
+  scheduleBeep(d);
+}
+
+// --- Sound ---
+function beep(){
+  if(!soundOn||!audioCtx) return;
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type="sine"; o.frequency.value = lastBeepDist!=null && lastBeepDist<1.5 ? 1320 : 880;
+  g.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.22,audioCtx.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.14);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+0.16);
+}
+function scheduleBeep(d){
+  lastBeepDist=d;
+  if(!soundOn) return;
+  if(beepTimer) clearTimeout(beepTimer);
+  var interval=Math.max(140, Math.min(1900, d*260));
+  beepTimer=setTimeout(function tick(){ beep(); scheduleBeep(lastBeepDist||d); }, interval);
+}
+$("btnSound").addEventListener("click",function(){
+  soundOn=!soundOn;
+  this.setAttribute("aria-pressed", soundOn?"true":"false");
+  this.textContent = soundOn? "🔔 音で知らせる：ON" : "🔔 音で知らせる：OFF";
+  if(soundOn){
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    beep(); if(lastBeepDist!=null) scheduleBeep(lastBeepDist);
+  }else if(beepTimer){ clearTimeout(beepTimer); beepTimer=null; }
+});
+
+// --- Wake lock ---
+function keepAwake(on){
+  try{
+    if(on && navigator.wakeLock){ navigator.wakeLock.request("screen").then(function(w){wakeLock=w;}); }
+    else if(wakeLock){ wakeLock.release(); wakeLock=null; }
+  }catch(e){}
+}
+
+// --- Real device flow ---
+function onAdv(e){
+  if(typeof e.rssi==="number") onRSSI(e.rssi, device && device.name);
+}
+function setLive(on, txt){
+  $("liveDot").classList.toggle("on",on);
+  $("liveText").textContent=txt;
+}
+$("btnPick").addEventListener("click", async function(){
+  if(!hasBT) return;
+  try{
+    log("デバイス選択を開きます…");
+    device = await navigator.bluetooth.requestDevice({acceptAllDevices:true, optionalServices:["battery_service","device_information","generic_access"]});
+    $("devName").textContent = device.name || "名前のないデバイス";
+    $("devSub").textContent = "ID: "+device.id;
+    log("選択: "+(device.name||"(無名)")+" / "+device.id);
+    device.addEventListener("gattserverdisconnected", function(){ log("GATT切断"); });
+    startWatch();
+    $("btnStop").disabled=false;
+  }catch(err){
+    log("選択キャンセル/エラー: "+err.message);
+    if(err.name!=="NotFoundError") alertBox.style.display="block", alertBox.innerHTML="<b>デバイスを選べませんでした。</b> "+err.message;
+  }
+});
+async function startWatch(){
+  if(!device) return;
+  // Try GATT connect (helps some devices keep advertising readable / shows connected)
+  try{ if(device.gatt && !device.gatt.connected){ await device.gatt.connect(); log("GATT接続しました"); } }catch(e){ log("GATT接続はスキップ: "+e.message); }
+  if(typeof device.watchAdvertisements==="function"){
+    try{
+      device.addEventListener("advertisementreceived", onAdv);
+      await device.watchAdvertisements();
+      watching=true; setLive(true,"受信中");
+      log("アドバタイズ受信を開始。RSSIを監視しています。");
+      keepAwake(true);
+    }catch(e){
+      log("watchAdvertisements失敗: "+e.message);
+      setLive(false,"RSSI取得不可");
+      alertBox.style.display="block";
+      alertBox.innerHTML="<b>接続はできましたが、連続した電波強度（RSSI）が取れませんでした。</b><br>Chromeで <span class='kbd'>chrome://flags/#enable-experimental-web-platform-features</span> を Enabled にして再起動すると取れる場合があります。それでも取れない端末では、このページだけでの距離測定はできません。";
+    }
+  }else{
+    setLive(false,"RSSI取得不可");
+    alertBox.style.display="block";
+    alertBox.innerHTML="<b>このブラウザは連続RSSI取得（watchAdvertisements）に未対応です。</b> Chrome最新版で実験的機能を有効化してください。手順は下の「RSSIが取れない・一覧に出てこないとき」にあります。";
+    log("watchAdvertisements未対応");
+  }
+}
+function stopAll(){
+  watching=false; demoMode=false;
+  if(demoTimer){clearInterval(demoTimer);demoTimer=null}
+  if(beepTimer){clearTimeout(beepTimer);beepTimer=null}
+  if(device && typeof device.unwatchAdvertisements==="function"){ try{device.unwatchAdvertisements()}catch(e){} }
+  setLive(false,"停止");
+  $("btnStop").disabled=true; $("btnDemo").setAttribute("aria-pressed","false"); $("btnDemo").textContent="▶ デモで動きを見る";
+  keepAwake(false);
+  log("停止しました");
+}
+$("btnStop").addEventListener("click", stopAll);
+
+// Previously permitted devices
+if(hasBT && navigator.bluetooth.getDevices){
+  navigator.bluetooth.getDevices().then(function(devs){
+    if(devs && devs.length) log("以前許可したデバイス: "+devs.map(function(d){return d.name||d.id}).join(", "));
+  }).catch(function(){});
+}
+
+// --- Demo mode (clearly labelled, fake walk) ---
+$("btnDemo").addEventListener("click", function(){
+  if(demoMode){ stopAll(); return; }
+  stopAll();
+  demoMode=true; watching=false;
+  this.setAttribute("aria-pressed","true"); this.textContent="■ デモを止める";
+  $("devName").textContent="デモ用デバイス（実際の電波ではありません）";
+  $("devSub").textContent="遠く → 近づく → すぐそば、を再現しています";
+  $("btnStop").disabled=false; setLive(true,"デモ中");
+  var phase=0;
+  function demoTick(){
+    phase+=0.14;
+    // distance walks 9m -> 0.5m -> back a bit, with noise
+    var base = 5 + 4.5*Math.cos(phase*0.55);
+    if(phase>10) base=0.7+0.3*Math.sin(phase);
+    var rssi = Math.round(txPower - 10*pathN*Math.log10(Math.max(0.3,base)) + (Math.random()*6-3));
+    onRSSI(rssi,"demo");
+  }
+  demoTick();
+  demoTimer=setInterval(demoTick,650);
+  log("デモ開始（疑似RSSI）");
+});
+
+// --- Calibration ---
+$("txRange").addEventListener("input",function(){ txPower=+this.value; $("txVal").textContent=txPower+" dBm"; if(smoothed!=null) onRSSI(Math.round(smoothed)); });
+$("envSel").addEventListener("change",function(){ pathN=+this.value; if(smoothed!=null) onRSSI(Math.round(smoothed)); });
+
+setInterval(drawChart, 3000);
+log(hasBT ? "Web Bluetooth 利用可能" : "Web Bluetooth 利用不可のブラウザです");
+})();
+</script>
+</body>
+</html>
