@@ -288,6 +288,7 @@
             <div class="side-block">
                 <h2>このサイト</h2>
                 <ul>
+                    <li><a href="/tic-tac-trap/">奪い三目</a></li>
                     <li><a href="/english-article-tetris/">English Article Tetris</a></li>
                     <li><a href="/codex-notification-bridge/">Codex Notification Bridge</a></li>
                 </ul>
@@ -433,11 +434,17 @@
                 <p>2025年11月、日本円建てステーブルコインJPYCを受け取っても、手数料（ガス代）に使うPOLがないため動かせない人に、最低限のPOLを配布するWebアプリ<a class="ext" href="https://jpyc-volunteer.vercel.app/" target="_blank" rel="noopener">JPYCガス支援</a>を公開した。JPYC社からJPYCを受け取った履歴があり、POLの残高が0.02以下のアドレスが請求できる。告知のポストは約10万回表示された<sup class="reference"><a href="#cite-x-jpyc">[15]</a></sup>。</p>
                 <p>運営費は寄付でまかなわれている。公開から4日後、内藤は支援を受けたあと自らも寄付する利用者が10%、寄付だけをする人が60%いると報告した<sup class="reference"><a href="#cite-x-jpyc-don">[16]</a></sup>。2026年4月には、寄付だけで運営が自立していると報告している<sup class="reference"><a href="#cite-x-jpyc-self">[17]</a></sup>。</p>
 
+                <h3 id="奪い三目">奪い三目</h3>
+                <p class="hatnote">詳細は「<a href="/tic-tac-trap/">奪い三目</a>」を参照</p>
+                <p>2026年11月28日、相手が置くマスを読み当てるとその印を奪える三目並べ「<a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">奪い三目</a>」（英: Tic-Tac-Trap）をWebで公開した。3×3の盤に2人が交互に印を置き、2手目からは、手番でない側が、手番の側が置くマスを空きマスから1つ読む。読みが当たると、置かれた印は読んだ側のものになる<sup class="reference"><a href="#cite-ttt-rules">[27]</a></sup>。2026年12月1日（日本時間）にはiPhoneアプリを公開した。iPhoneアプリは<a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a>で無料で配信している<sup class="reference"><a href="#cite-ttt-appstore">[28]</a></sup>。</p>
+                <p>公式サイトは、全局面を総当たりで解いた解析の結果を公開している。解析によれば、決まった打ち方は、相手に知られていると先手でも後手でも必ず負ける。最善の打ち方は確率で手を混ぜる打ち方になり、最善どうしで打ったときの先手から見た期待値は+0.087である<sup class="reference"><a href="#cite-ttt-rules">[27]</a></sup>。</p>
+
                 <h3 id="主な公開作品">主な公開作品</h3>
                 <div class="table-wrap">
                 <table class="wikitable">
                     <thead><tr><th>名称</th><th>分類</th><th>概要</th><th>公開</th></tr></thead>
                     <tbody>
+                        <tr><td><a href="/tic-tac-trap/">奪い三目</a></td><td>ゲーム</td><td>相手が置くマスを読み当てると、その印を奪える三目並べ。CPU対戦、1台の端末を2人で使う対戦、オンライン対戦ができる。</td><td><a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">Web版</a> · <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a></td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/nimmt" target="_blank" rel="noopener">nimmt</a></td><td>強化学習</td><td>カードゲーム「6 Nimmt!」のAI。PPOによる自己対戦とリーグ学習で訓練し、1手96プレイアウトの先読み探索に対して1ディールあたり平均2.40点少ない失点で勝つ。先行研究のAlphaZero型探索にも有意に勝ち越した。</td><td><a href="https://konaito.github.io/nimmt/">Web版</a></td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/terminal-browser" target="_blank" rel="noopener">terminal-browser</a></td><td>開発者ツール</td><td>ターミナル内で動くWebブラウザ。ヘッドレスChromiumの画面をkitty graphics protocolで描画し、マウスとキー入力をCDPで転送する。TypeScriptのみで実装し、npmで配布している。</td><td><a href="https://konaito.github.io/terminal-browser/">紹介ページ</a> · npm</td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/opttab" target="_blank" rel="noopener">OptTab</a></td><td>macOSアプリ</td><td>⌥⇥で、操作中のアプリのウィンドウをSpace・フルスクリーン・最小化をまたいで切り替えるウィンドウスイッチャー。公開APIのみで実装している。</td><td><a href="https://konaito.github.io/opttab/">紹介ページ</a> · Homebrew</td></tr>
@@ -619,6 +626,8 @@
                     <li id="cite-lt"><span class="back">^</span> 内藤剛汰 [@konaito_copilot]（2024年7月15日・27日）. <a class="ext" href="https://x.com/konaito_copilot/status/1812854380963749962" target="_blank" rel="noopener">「以前、42TokyoでLT会をやった時に扱った資料です。」</a>、<a class="ext" href="https://x.com/konaito_copilot/status/1817145379940663309" target="_blank" rel="noopener">「以前、42内でLT会を開いた時に発表した資料です。」</a> X。</li>
                     <li id="cite-x-42matome"><span class="back">^</span> 内藤剛汰 [@konaito_copilot]（2025年2月23日）. <a class="ext" href="https://x.com/konaito_copilot/status/1893640988133867954" target="_blank" rel="noopener">「42Tokyo発起業まとめてみた」</a>. X。</li>
                     <li id="cite-contextcap"><span class="back">^</span> <a class="ext" href="https://github.com/konaito/contextcap" target="_blank" rel="noopener">ContextCap</a>. GitHub。2026年9月28日閲覧。</li>
+                    <li id="cite-ttt-rules"><span class="back">^</span> <a class="ext" href="https://tic-tac-trap.com/rules" target="_blank" rel="noopener">ルールと統計的分析</a>. 奪い三目 公式サイト。2026年12月2日閲覧。</li>
+                    <li id="cite-ttt-appstore"><span class="back">^</span> <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">奪い三目</a>. App Store。2026年12月2日閲覧。</li>
                 </ol>
 
                 <h2 id="外部リンク">外部リンク</h2>
@@ -650,7 +659,7 @@
     </div>
 
     <footer class="site-footer">
-        <p>このページの最終更新日時は 2026年9月28日 です。GitHub統計の集計日は <span id="generated-at">—</span> です。</p>
+        <p>このページの最終更新日時は 2026年12月2日 です。GitHub統計の集計日は <span id="generated-at">—</span> です。</p>
         <p>コナイトペディアは内藤剛汰の個人サイトです。ウィキペディアおよびウィキメディア財団とは関係ありません。</p>
         <ul>
             <li><a class="ext" href="https://github.com/konaito/konaito.github.io" target="_blank" rel="noopener">ソースコード</a></li>

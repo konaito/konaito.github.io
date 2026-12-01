@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奪い三目 - コナイトペディア</title>
+    <meta name="description" content="奪い三目（うばいさんもく、Tic-Tac-Trap）は、内藤剛汰が2026年に公開した2人用のゲーム。相手が置くマスを読み当てるとその印を奪える三目並べで、Web版とiPhoneアプリがある。ルール、解析で分かったこと、遊べる場所をまとめる。">
+    <link rel="canonical" href="https://konaito.github.io/tic-tac-trap/">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://konaito.github.io/tic-tac-trap/">
+    <meta property="og:site_name" content="コナイトペディア">
+    <meta property="og:title" content="奪い三目 - コナイトペディア">
+    <meta property="og:description" content="相手が置くマスを読み当てるとその印を奪える三目並べ。ルール、解析で分かったこと、遊べる場所をまとめる。">
+    <meta property="og:image" content="https://konaito.github.io/tic-tac-trap/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="奪い三目 - コナイトペディア">
+    <meta name="twitter:description" content="相手が置くマスを読み当てるとその印を奪える三目並べ。ルール、解析で分かったこと、遊べる場所をまとめる。">
+    <meta name="twitter:image" content="https://konaito.github.io/tic-tac-trap/og.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "奪い三目",
+      "url": "https://konaito.github.io/tic-tac-trap/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "image": "https://konaito.github.io/tic-tac-trap/og.png",
+      "author": { "@type": "Person", "name": "内藤剛汰", "alternateName": "konaito", "url": "https://konaito.github.io/" },
+      "isPartOf": { "@type": "WebSite", "name": "コナイトペディア", "url": "https://konaito.github.io/" },
+      "about": {
+        "@type": "VideoGame",
+        "@id": "https://tic-tac-trap.com/#game",
+        "name": "奪い三目",
+        "alternateName": "Tic-Tac-Trap",
+        "url": "https://tic-tac-trap.com/",
+        "sameAs": ["https://apps.apple.com/jp/app/id6840559247"]
+      }
+    }
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- スタイルはトップの記事（/index.html）から、このページで使う分だけを写している。値を変えるときは両方を直す -->
+    <style>
+        :root {
+            --text: #202122;
+            --text-soft: #54595d;
+            --link: #3366cc;
+            --link-visited: #6a60b0;
+            --border: #a2a9b1;
+            --border-soft: #c8ccd1;
+            --border-faint: #eaecf0;
+            --bg: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --bg-head: #eaecf0;
+            --notice: #fc3;
+            --serif: "Linux Libertine", "Georgia", "Times", "Hiragino Mincho ProN", "Yu Mincho", serif;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; background: var(--bg); color: var(--text);
+            font-family: var(--sans); font-size: 15px; line-height: 1.65;
+        }
+        a { color: var(--link); text-decoration: none; }
+        a:visited { color: var(--link-visited); }
+        a:hover { text-decoration: underline; }
+        a.ext::after {
+            content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 3px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%233366cc' d='M1 1h4v1H2v6h6V5h1v4H1z'/%3E%3Cpath fill='%233366cc' d='M6 1h3v3L8 3 5.5 5.5l-1-1L7 2z'/%3E%3C/svg%3E") no-repeat;
+        }
+
+        /* ── ヘッダー ── */
+        .site-header {
+            display: flex; align-items: center; gap: 16px;
+            max-width: 1440px; margin: 0 auto; padding: 10px 24px;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; color: var(--text) !important; }
+        .logo:hover { text-decoration: none; }
+        .logo svg { width: 46px; height: 46px; flex: none; }
+        .wordmark { line-height: 1.15; }
+        .wordmark b { display: block; font-family: var(--serif); font-weight: 400; font-size: 21px; letter-spacing: 0.02em; }
+        .wordmark small { display: block; font-size: 11px; color: var(--text-soft); letter-spacing: 0.05em; }
+        .header-links { margin-left: auto; font-size: 13px; display: flex; gap: 14px; }
+
+        /* ── レイアウト ── */
+        .page { max-width: 1440px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+        .sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 20px 0 40px; font-size: 13.5px; }
+        .sidebar h2 {
+            font-family: var(--sans); font-size: 13px; font-weight: 700; margin: 0 0 8px;
+            padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); color: var(--text-soft);
+        }
+        .toc ol { list-style: none; margin: 0; padding: 0; }
+        .toc ol ol { padding-left: 12px; }
+        .toc li { margin: 4px 0; }
+        .toc a { color: var(--text); }
+        .toc a.active { font-weight: 700; color: var(--text); }
+        .toc a:hover { color: var(--link); }
+        .toc .top-link { display: block; margin-bottom: 6px; }
+        .side-block { margin-top: 28px; }
+        .side-block ul { list-style: none; padding: 0; margin: 0; }
+        .side-block li { margin: 4px 0; }
+
+        main { min-width: 0; padding-bottom: 40px; }
+
+        /* ── タブ ── */
+        .tabs { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border); margin-top: 12px; font-size: 13.5px; }
+        .tabs .group { display: flex; gap: 2px; }
+        .tabs a, .tabs span {
+            display: block; padding: 6px 10px 5px; color: var(--link); border-bottom: 2px solid transparent; margin-bottom: -1px;
+        }
+        .tabs .selected { color: var(--text); border-bottom-color: var(--text); font-weight: 600; }
+
+        /* ── 本文 ── */
+        h1.firstHeading {
+            font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.3;
+            margin: 18px 0 2px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+        }
+        .siteSub { font-size: 12.5px; color: var(--text-soft); margin: 6px 0 14px; }
+        .ambox {
+            display: flex; gap: 12px; align-items: center;
+            border: 1px solid var(--border); border-left: 10px solid var(--notice);
+            background: var(--bg-subtle); padding: 8px 12px; margin: 0 0 16px; font-size: 13.5px;
+        }
+        .ambox svg { flex: none; }
+        .content h2 {
+            font-family: var(--serif); font-weight: 400; font-size: 23px; line-height: 1.3;
+            margin: 28px 0 10px; padding-bottom: 3px; border-bottom: 1px solid var(--border);
+            scroll-margin-top: 12px;
+        }
+        .content h3 { font-size: 17px; font-weight: 700; margin: 20px 0 6px; scroll-margin-top: 12px; }
+        .content p { margin: 8px 0 10px; }
+        .content ul, .content ol { margin: 6px 0 12px; padding-left: 1.6em; }
+        .content li { margin: 3px 0; }
+        sup.reference { font-size: 11px; line-height: 1; white-space: nowrap; }
+        sup.reference a { padding: 0 1px; }
+        :target { background: #eaf3ff; }
+
+        /* ── インフォボックス ── */
+        .infobox {
+            float: right; clear: right; width: 300px; margin: 0 0 16px 20px;
+            border: 1px solid var(--border); background: var(--bg-subtle);
+            border-collapse: collapse; font-size: 13px; line-height: 1.5;
+        }
+        .infobox caption { font-family: var(--serif); font-size: 19px; font-weight: 400; padding: 8px 6px 4px; }
+        .infobox th, .infobox td { padding: 4px 8px; vertical-align: top; text-align: left; }
+        .infobox th { width: 36%; font-weight: 700; }
+        .infobox .image { text-align: center; padding: 8px; }
+        .infobox .image img { width: 180px; height: 180px; display: block; margin: 0 auto; border: 1px solid var(--border-soft); background: #fff; }
+        .infobox .image div { font-size: 12px; color: var(--text-soft); margin-top: 6px; }
+        .infobox .subhead th { text-align: center; background: var(--bg-head); width: auto; font-size: 13px; }
+        .infobox .nickname { text-align: center; font-size: 12.5px; padding-bottom: 8px; }
+
+        /* ── 表 ── */
+        table.wikitable {
+            border-collapse: collapse; background: var(--bg-subtle); border: 1px solid var(--border);
+            margin: 10px 0 16px; font-size: 13.5px; max-width: 100%;
+        }
+        .table-wrap { overflow-x: auto; }
+        .wikitable th, .wikitable td { border: 1px solid var(--border); padding: 5px 9px; vertical-align: top; }
+        .wikitable th { background: var(--bg-head); text-align: center; }
+        .wikitable td.num { text-align: right; font-variant-numeric: tabular-nums; }
+        .wikitable caption { font-weight: 700; padding: 4px; text-align: left; }
+
+        /* ── 脚注 ── */
+        .references { font-size: 13px; padding-left: 2em !important; }
+        .references li { margin: 4px 0; }
+        .references .back { font-weight: 700; margin-right: 4px; }
+
+        /* ── カテゴリ・フッター ── */
+        .catlinks {
+            clear: both; border: 1px solid var(--border); background: var(--bg-subtle);
+            padding: 6px 10px; margin-top: 28px; font-size: 13px;
+        }
+        .catlinks ul { display: inline; padding: 0; margin: 0; }
+        .catlinks li { display: inline; }
+        .catlinks li + li::before { content: " | "; color: var(--text-soft); }
+        .site-footer { max-width: 1440px; margin: 0 auto; padding: 16px 24px 40px; font-size: 12px; color: var(--text-soft); border-top: 1px solid var(--border-faint); }
+        .site-footer p { margin: 4px 0; }
+        .site-footer ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 14px; }
+
+        details.toc-mobile { display: none; }
+
+        @media (max-width: 980px) {
+            .page { grid-template-columns: 1fr; gap: 0; }
+            .sidebar { display: none; }
+            details.toc-mobile {
+                display: block; border: 1px solid var(--border); background: var(--bg-subtle);
+                padding: 6px 12px; margin: 0 0 14px; font-size: 14px;
+            }
+            details.toc-mobile summary { cursor: pointer; font-weight: 700; }
+            .header-links { display: none; }
+        }
+        @media (max-width: 640px) {
+            .site-header { padding: 10px 16px; gap: 10px; flex-wrap: wrap; }
+            .page { padding: 0 16px; }
+            .site-footer { padding: 16px; }
+            .infobox { float: none; width: 100%; margin: 0 0 16px; }
+            h1.firstHeading { font-size: 26px; }
+            .tabs { font-size: 12.5px; }
+            .tabs a, .tabs span { padding: 6px 6px 5px; }
+        }
+    </style>
+    <!-- トラッキングスクリプト -->
+    <script src="https://analytics.fybe.jp/analytics.js" async defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="/" aria-label="コナイトペディア メインページ">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" fill="#fff" stroke="#202122" stroke-width="1.5"/>
+                <path d="M4 24h40M24 2c-7 7-7 37 0 44M24 2c7 7 7 37 0 44M8 12c9 4 23 4 32 0M8 36c9-4 23-4 32 0" fill="none" stroke="#a2a9b1" stroke-width="1"/>
+                <text x="24" y="31" text-anchor="middle" font-family="Georgia, serif" font-size="21" fill="#202122">K</text>
+            </svg>
+            <span class="wordmark"><b>コナイトペディア</b><small>ひとりのための百科事典</small></span>
+        </a>
+        <nav class="header-links" aria-label="外部">
+            <a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">公式サイト</a>
+            <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a>
+        </nav>
+    </header>
+
+    <div class="page">
+        <aside class="sidebar">
+            <nav class="toc" aria-label="目次">
+                <h2>目次</h2>
+                <a class="top-link" href="#top">（冒頭）</a>
+                <ol id="toc-list"></ol>
+            </nav>
+            <div class="side-block">
+                <h2>このサイト</h2>
+                <ul>
+                    <li><a href="/">内藤剛汰</a></li>
+                    <li><a href="/english-article-tetris/">English Article Tetris</a></li>
+                    <li><a href="/codex-notification-bridge/">Codex Notification Bridge</a></li>
+                </ul>
+            </div>
+            <div class="side-block">
+                <h2>ツール</h2>
+                <ul>
+                    <li><a class="ext" href="https://github.com/konaito/konaito.github.io/commits/main/tic-tac-trap/index.html" target="_blank" rel="noopener">更新履歴</a></li>
+                    <li><a class="ext" href="https://github.com/konaito/konaito.github.io/blob/main/tic-tac-trap/index.html" target="_blank" rel="noopener">ソースを表示</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main id="top">
+            <div class="tabs">
+                <div class="group">
+                    <span class="selected">記事</span>
+                    <a class="ext" href="https://github.com/konaito/konaito.github.io/issues" target="_blank" rel="noopener">ノート</a>
+                </div>
+                <div class="group">
+                    <span class="selected">閲覧</span>
+                    <a class="ext" href="https://github.com/konaito/konaito.github.io/edit/main/tic-tac-trap/index.html" target="_blank" rel="noopener">ソースを編集</a>
+                    <a class="ext" href="https://github.com/konaito/konaito.github.io/commits/main/tic-tac-trap/index.html" target="_blank" rel="noopener">履歴表示</a>
+                </div>
+            </div>
+
+            <h1 class="firstHeading">奪い三目</h1>
+            <p class="siteSub">出典: コナイトペディア（konaito.github.io）</p>
+
+            <div class="content">
+                <div class="ambox" role="note">
+                    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 34 32H2z" fill="#fc3" stroke="#202122" stroke-width="1.2" stroke-linejoin="round"/><path d="M17 13h2l-.4 10h-1.2zM18 25.5a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z" fill="#202122"/></svg>
+                    <div>この記事は<b>主題であるゲームの作者</b>が執筆・管理しています。中立的な観点に欠けるおそれがあります。記述はできる限り公開された一次資料に依拠し、<a href="#脚注">脚注</a>に出典を示しています。</div>
+                </div>
+
+                <table class="infobox">
+                    <caption>奪い三目</caption>
+                    <tbody>
+                        <tr><td colspan="2" class="nickname">うばいさんもく<br>Tic-Tac-Trap</td></tr>
+                        <tr><td colspan="2" class="image">
+                            <img src="card.png" alt="「奪い三目」の題字と、三目並べの盤。○が中央と左下にあり、右上では置かれた×を読み当てて奪った○が重なり、元の×が薄く残っている。" width="180" height="180">
+                            <div>公式サイトの題字と盤。右上のマスは、置かれた×を読み当てて奪った○</div>
+                        </td></tr>
+                        <tr><th scope="row">ジャンル</th><td>ボードゲーム</td></tr>
+                        <tr><th scope="row">人数</th><td>2人（CPU対戦は1人）</td></tr>
+                        <tr><th scope="row">作者</th><td><a href="/">内藤剛汰</a></td></tr>
+                        <tr><th scope="row">対応環境</th><td>Webブラウザ<br>iPhone（iOS 17.0以上）<sup class="reference"><a href="#cite-appstore">[3]</a></sup></td></tr>
+                        <tr><th scope="row">公開日</th><td>2026年11月28日（Web版）<br>2026年12月1日（iPhoneアプリ、日本時間）</td></tr>
+                        <tr><th scope="row">価格</th><td>無料<sup class="reference"><a href="#cite-appstore">[3]</a></sup></td></tr>
+                        <tr class="subhead"><th colspan="2">ウェブサイト</th></tr>
+                        <tr><td colspan="2" style="text-align:center">
+                            <a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">公式サイト</a> ·
+                            <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a>
+                        </td></tr>
+                    </tbody>
+                </table>
+
+                <p><b>奪い三目</b>（うばいさんもく、英: Tic-Tac-Trap）は、<a href="/">内藤剛汰</a>が2026年に公開した2人用のゲーム。相手が置くマスを読み当てると、その印を奪える三目並べである<sup class="reference"><a href="#cite-rules">[1]</a></sup>。<a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">Web版</a>と<a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">iPhoneアプリ</a>があり、CPU対戦、1台の端末を2人で使う対戦、オンライン対戦ができる<sup class="reference"><a href="#cite-site">[2]</a></sup><sup class="reference"><a href="#cite-appstore">[3]</a></sup>。</p>
+                <p>公式サイトの題字には「読まれた一手は敵のもの、」という副題が付いている。公式サイトは、全局面を総当たりで解いた解析の結果も公開している。解析によれば、決まった打ち方は、相手に知られていると先手でも後手でも必ず負ける。最善の打ち方は確率で手を混ぜる打ち方になり、最善どうしで打ったときの先手から見た期待値は+0.087である<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+
+                <details class="toc-mobile">
+                    <summary>目次</summary>
+                    <ol id="toc-list-mobile"></ol>
+                </details>
+
+                <h2 id="ルール">ルール</h2>
+                <p>ルールは次のとおりである<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+                <ol>
+                    <li>3×3の盤に、2人が交互に1マスずつ印を置く。</li>
+                    <li>2手目からは、手番でない側が、手番の側が置くマスを空きマスから1つ読む。読んだマスは相手に見せない。</li>
+                    <li>読みが当たると、置かれた印は読んだ側のものになる。外れると、置いた側の印になる。</li>
+                    <li>手番は、読みが当たっても外れても交代する。</li>
+                    <li>縦、横、斜めのどれかに自分の印を3つ並べた側が勝つ。奪った印で並べても勝ちになる。</li>
+                    <li>9マスが埋まって誰も並べていなければ、引き分けになる。</li>
+                    <li>1手目だけは読みがない。</li>
+                </ol>
+                <p>残り1マスのときは読みが必ず当たるので、9手目の印は後手のものになる。</p>
+
+                <h2 id="解析">解析</h2>
+                <p>公式サイトは、このゲームの全局面を総当たりで解いた結果を「統計的分析」として公開している<sup class="reference"><a href="#cite-rules">[1]</a></sup>。終局でない局面は、盤の対称でまとめて1537ある。</p>
+                <p>通常の三目並べは、最善どうしで打つと引き分けになる。奪い三目では読みが相手に隠れているので、最善の打ち方は確率で手を混ぜる打ち方になり、結果は1つに決まらない。そのため勝敗は、先手から見た期待値で表される。期待値は、勝ちを+1、引き分けを0、負けを-1として平均した値である<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+
+                <h3 id="決まった打ち方">決まった打ち方</h3>
+                <p>決まった打ち方は、相手に知られていると必ず負ける。先手でも後手でも同じである。置くマスを知っている相手は、毎回そのマスを読んで印を奪える。読むマスを知っている相手は、そのマスを避けて置ける<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+
+                <h3 id="最善の打ち方">最善の打ち方</h3>
+                <p>最善の打ち方は、確率で手を混ぜる打ち方である。終局でない1537の局面のうち、1018（66.2%）で手を混ぜる必要がある。最善どうしの進行が通る局面に限ると、手を混ぜる必要がある局面は78.5%になる<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+
+                <h3 id="先手と後手の差">先手と後手の差</h3>
+                <p>最善どうしで打ったときの先手から見た期待値は+0.087で、先手がわずかに有利である。この期待値は、均衡の選び方によらず同じ値になる。後手が最善で打つかぎり、先手の期待値は+0.087を超えない<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+                <p>最善どうしで打つと、89.2%の対局で勝ち負けが付く。内訳は、先手の勝ちが48.9%、後手の勝ちが40.2%、引き分けが10.8%である。勝ち負けが付く割合とこの内訳は、均衡の選び方で変わる参考の値である<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+                <p>公式サイトの対局は、1局ごとに先手と後手を入れ替える。先後を入れ替えた2局勝負で、どちらかが勝ち越す確率は58.7%である<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+                <div class="table-wrap">
+                <table class="wikitable">
+                    <caption>解析の主な値</caption>
+                    <thead><tr><th>項目</th><th>値</th><th>備考</th></tr></thead>
+                    <tbody>
+                        <tr><td>終局でない局面の数</td><td class="num">1537</td><td>盤の対称でまとめた数</td></tr>
+                        <tr><td>手を混ぜる必要がある局面</td><td class="num">1018（66.2%）</td><td>終局でない局面に占める割合</td></tr>
+                        <tr><td>最善どうしの先手の期待値</td><td class="num">+0.087</td><td>均衡の選び方によらない</td></tr>
+                        <tr><td>勝ち負けが付く対局</td><td class="num">89.2%</td><td>均衡の選び方で変わる参考の値</td></tr>
+                        <tr><td>先手の勝ち</td><td class="num">48.9%</td><td>均衡の選び方で変わる参考の値</td></tr>
+                        <tr><td>後手の勝ち</td><td class="num">40.2%</td><td>均衡の選び方で変わる参考の値</td></tr>
+                        <tr><td>引き分け</td><td class="num">10.8%</td><td>均衡の選び方で変わる参考の値</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <h3 id="解析からまだ言えないこと">解析からまだ言えないこと</h3>
+                <p>均衡の打ち方が、でたらめに打つ相手から得る値は、先手の席で0.234、後手の席で0.293にとどまる。公式サイトはこの値を、当てっこだけのゲームではないと言うには弱い根拠だとしている<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+
+                <h2 id="経緯">経緯</h2>
+                <p>公式サイトによれば、最初の案は「置くか、相手の印1つを自分の印に書き換える」というルールだった。この案を総当たりで解くと、書き換え返しが永久に続き、引き分けになった。書き換えを「読みが当たったときだけ」に絞ると、決まった型が通用しなくなったという<sup class="reference"><a href="#cite-rules">[1]</a></sup>。</p>
+                <p>Web版は2026年11月28日に公開された。iPhoneアプリは2026年12月1日（日本時間）に公開された。</p>
+
+                <h2 id="遊べる場所">遊べる場所</h2>
+                <div class="table-wrap">
+                <table class="wikitable">
+                    <thead><tr><th>版</th><th>場所</th><th>条件</th><th>公開日</th></tr></thead>
+                    <tbody>
+                        <tr><td style="white-space:nowrap">Web版</td><td><a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">tic-tac-trap.com</a></td><td>無料。登録は要らない<sup class="reference"><a href="#cite-site">[2]</a></sup></td><td>2026年11月28日</td></tr>
+                        <tr><td style="white-space:nowrap">iPhoneアプリ</td><td><a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a></td><td>無料。iOS 17.0以上。登録は要らない<sup class="reference"><a href="#cite-appstore">[3]</a></sup></td><td>2026年12月1日（日本時間）</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>Web版とiPhoneアプリのどちらにも、次の3つの対戦の形がある<sup class="reference"><a href="#cite-site">[2]</a></sup><sup class="reference"><a href="#cite-appstore">[3]</a></sup>。</p>
+                <div class="table-wrap">
+                <table class="wikitable">
+                    <thead><tr><th style="white-space:nowrap">対戦の形</th><th>内容</th></tr></thead>
+                    <tbody>
+                        <tr><td style="white-space:nowrap">CPU対戦</td><td>CPUと打つ。CPUは、解析で求めた均衡のとおりに確率で手を混ぜて打つ。</td></tr>
+                        <tr><td style="white-space:nowrap">ふたりで1台</td><td>1台の端末を受け渡して2人で打つ。読む側が先に入力し、そのあいだ置く側は画面を見ない。</td></tr>
+                        <tr><td style="white-space:nowrap">オンライン</td><td>別々の端末の2人で打つ。知らない相手と打つ「挑戦者」、同じ合言葉を入れた相手と打つ「合言葉」、目の前の相手と打つ「QR」がある。</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <p>iPhoneアプリのオンライン対戦では、Web版の相手とも打てる。iPhoneアプリに広告とアプリ内課金はない。iPhoneアプリのCPU対戦とふたりで1台は、通信せずに遊べる<sup class="reference"><a href="#cite-appstore">[3]</a></sup>。</p>
+
+                <h2 id="脚注">脚注</h2>
+                <ol class="references">
+                    <li id="cite-rules"><span class="back">^</span> <a class="ext" href="https://tic-tac-trap.com/rules" target="_blank" rel="noopener">ルールと統計的分析</a>. 奪い三目 公式サイト。2026年12月2日閲覧。</li>
+                    <li id="cite-site"><span class="back">^</span> <a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">奪い三目</a>. 奪い三目 公式サイト。2026年12月2日閲覧。</li>
+                    <li id="cite-appstore"><span class="back">^</span> <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">奪い三目</a>. App Store。2026年12月2日閲覧。</li>
+                </ol>
+
+                <h2 id="外部リンク">外部リンク</h2>
+                <ul>
+                    <li><a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">奪い三目 公式サイト</a>（Web版）</li>
+                    <li><a class="ext" href="https://tic-tac-trap.com/rules" target="_blank" rel="noopener">ルールと統計的分析</a>（公式サイト）</li>
+                    <li><a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">奪い三目</a>（App Store、iPhoneアプリ）</li>
+                </ul>
+
+                <div class="catlinks">
+                    カテゴリ:
+                    <ul>
+                        <li>三目並べ</li>
+                        <li>ボードゲーム</li>
+                        <li>2人用のゲーム</li>
+                        <li>ブラウザゲーム</li>
+                        <li>iPhone用ゲームソフト</li>
+                        <li>2026年のゲーム</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>このページの最終更新日時は 2026年12月2日 です。</p>
+        <p>コナイトペディアは内藤剛汰の個人サイトです。ウィキペディアおよびウィキメディア財団とは関係ありません。</p>
+        <ul>
+            <li><a class="ext" href="https://github.com/konaito/konaito.github.io" target="_blank" rel="noopener">ソースコード</a></li>
+            <li><a class="ext" href="https://github.com/konaito/konaito.github.io/commits/main" target="_blank" rel="noopener">更新履歴</a></li>
+            <li>© <span id="year">2026</span> konaito</li>
+        </ul>
+    </footer>
+
+    <script>
+    // 目次を見出しから生成（トップの記事と同じ処理）
+    (function buildToc() {
+        const heads = [...document.querySelectorAll('.content h2, .content h3')];
+        const make = () => {
+            const root = document.createElement('ol');
+            let current = null;
+            heads.forEach(h => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                li.appendChild(a);
+                if (h.tagName === 'H2') {
+                    root.appendChild(li);
+                    current = li;
+                } else if (current) {
+                    let sub = current.querySelector('ol');
+                    if (!sub) { sub = document.createElement('ol'); current.appendChild(sub); }
+                    sub.appendChild(li);
+                }
+            });
+            return root.innerHTML;
+        };
+        document.getElementById('toc-list').innerHTML = make();
+        document.getElementById('toc-list-mobile').innerHTML = make();
+
+        // 読んでいる節を目次で強調
+        const links = new Map([...document.querySelectorAll('#toc-list a')].map(a => [decodeURIComponent(a.hash.slice(1)), a]));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                links.forEach(a => a.classList.remove('active'));
+                const a = links.get(e.target.id);
+                if (a) a.classList.add('active');
+            });
+        }, { rootMargin: '0px 0px -75% 0px' });
+        heads.forEach(h => io.observe(h));
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
