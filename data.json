@@ -1,85 +1,85 @@
 {
-  "generatedAt": "2026-09-12",
+  "generatedAt": "2026-12-02",
   "totals": {
-    "repos": 181,
-    "private": 125,
-    "public": 56,
+    "repos": 281,
+    "private": 201,
+    "public": 80,
     "since": "2021"
   },
   "languagesByRepos": [
     {
       "name": "TypeScript",
-      "repos": 88
+      "repos": 132
     },
     {
       "name": "Python",
-      "repos": 27
+      "repos": 38
     },
     {
       "name": "JavaScript",
-      "repos": 14
+      "repos": 26
     },
     {
       "name": "HTML",
-      "repos": 9
+      "repos": 14
     },
     {
       "name": "Swift",
-      "repos": 7
+      "repos": 13
+    },
+    {
+      "name": "Kotlin",
+      "repos": 8
     },
     {
       "name": "C",
       "repos": 6
     },
     {
-      "name": "PHP",
-      "repos": 3
-    },
-    {
-      "name": "Kotlin",
-      "repos": 2
+      "name": "Shell",
+      "repos": 4
     }
   ],
   "languagesByBytes": [
     {
       "name": "TypeScript",
-      "bytes": 11492998
+      "bytes": 22033586
     },
     {
       "name": "Python",
-      "bytes": 5915792
+      "bytes": 9309902
     },
     {
       "name": "JavaScript",
-      "bytes": 3060349
+      "bytes": 6269998
     },
     {
       "name": "HTML",
-      "bytes": 2500657
+      "bytes": 4911819
     },
     {
       "name": "CSS",
-      "bytes": 1689205
+      "bytes": 2658016
+    },
+    {
+      "name": "Swift",
+      "bytes": 1758789
+    },
+    {
+      "name": "Kotlin",
+      "bytes": 1484266
+    },
+    {
+      "name": "Rust",
+      "bytes": 1403756
+    },
+    {
+      "name": "Shell",
+      "bytes": 1210094
     },
     {
       "name": "PHP",
       "bytes": 1001015
-    },
-    {
-      "name": "Kotlin",
-      "bytes": 673153
-    },
-    {
-      "name": "Swift",
-      "bytes": 666629
-    },
-    {
-      "name": "C",
-      "bytes": 566339
-    },
-    {
-      "name": "Rust",
-      "bytes": 546609
     }
   ],
   "contributions": [
@@ -100,32 +100,32 @@
     },
     {
       "year": 2024,
-      "total": 800,
+      "total": 739,
       "partial": false
     },
     {
       "year": 2025,
-      "total": 4280,
+      "total": 4003,
       "partial": false
     },
     {
       "year": 2026,
-      "total": 9820,
+      "total": 18532,
       "partial": true
     }
   ],
   "categories": [
     {
       "id": "ai-agents",
-      "count": 39
+      "count": 62
     },
     {
       "id": "web-saas",
-      "count": 58
+      "count": 93
     },
     {
       "id": "native-apps",
-      "count": 15
+      "count": 30
     },
     {
       "id": "trading",
@@ -133,15 +133,15 @@
     },
     {
       "id": "devtools",
-      "count": 18
+      "count": 36
     },
     {
       "id": "ml",
-      "count": 10
+      "count": 12
     },
     {
       "id": "systems",
-      "count": 7
+      "count": 8
     },
     {
       "id": "web3",
@@ -149,7 +149,7 @@
     },
     {
       "id": "experiments",
-      "count": 16
+      "count": 22
     }
   ],
   "featured": [
@@ -165,7 +165,7 @@
       "name": "terminal-browser",
       "description": "A browser inside your terminal — pure TypeScript (kitty graphics + CDP), no Electron",
       "language": "TypeScript",
-      "stars": 1,
+      "stars": 4,
       "url": "https://github.com/konaito/terminal-browser",
       "pagesUrl": "https://konaito.github.io/terminal-browser/"
     },

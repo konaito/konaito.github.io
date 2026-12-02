@@ -33,6 +33,7 @@
         "https://github.com/konaito",
         "https://x.com/konaito_copilot",
         "https://note.com/konaito",
+        "https://qiita.com/konaito",
         "https://www.youtube.com/channel/UCUCuTNSoAma6Q3-FHk4Ea8w"
       ]
     }
@@ -356,7 +357,8 @@
                         <tr><td colspan="2" style="text-align:center">
                             <a class="ext" href="https://github.com/konaito" target="_blank" rel="noopener">GitHub</a> ·
                             <a class="ext" href="https://x.com/konaito_copilot" target="_blank" rel="noopener">X</a> ·
-                            <a class="ext" href="https://note.com/konaito" target="_blank" rel="noopener">note</a>
+                            <a class="ext" href="https://note.com/konaito" target="_blank" rel="noopener">note</a> ·
+                            <a class="ext" href="https://qiita.com/konaito" target="_blank" rel="noopener">Qiita</a>
                         </td></tr>
                     </tbody>
                 </table>
@@ -412,6 +414,7 @@
                 <h2 id="ソフトウェア開発">ソフトウェア開発</h2>
                 <h3 id="開発スタイル">開発スタイル</h3>
                 <p>設計・検証・レビューを自身が担い、実装の多くをAIコーディングエージェントに任せる開発スタイルをとる。リポジトリには、エージェントが参照する指示書（<code>AGENTS.md</code>）、型検査・静的解析・テストを実行するCI、スキーマの変更を管理するマイグレーションを置き、小さな単位のプルリクエストで変更を積み重ねる。</p>
+                <p>2026年11月からは、Claude Codeのセッションを並べて動かすための道具を作り、ソースを公開している。<a class="ext" href="https://github.com/konaito/claude-code-nodes" target="_blank" rel="noopener">Claude Code Nodes</a>（ccn）は、機械ごとのノードからセッションを一覧にし、子や孫のセッションを立て、文を送り、権限の確認に答える。<a class="ext" href="https://github.com/konaito/ClaudeTown" target="_blank" rel="noopener">Claude Town</a>は、セッションの親子を町に住む家族の子供たちとして描くデスクトップアプリである。<a class="ext" href="https://github.com/konaito/ClaudeAccountManager" target="_blank" rel="noopener">cam</a>は、1台のMacでClaude Codeをアカウントごとのコマンドで起動するスクリプトである。</p>
 
                 <h3 id="GitHub上の活動">GitHub上の活動</h3>
                 <p id="stats-lead">非公開を含むGitHub上の全リポジトリ（フォークを除く）を集計した値を以下に示す。</p>
@@ -445,6 +448,22 @@
                     <thead><tr><th>名称</th><th>分類</th><th>概要</th><th>公開</th></tr></thead>
                     <tbody>
                         <tr><td><a href="/tic-tac-trap/">奪い三目</a></td><td>ゲーム</td><td>相手が置くマスを読み当てると、その印を奪える三目並べ。CPU対戦、1台の端末を2人で使う対戦、オンライン対戦ができる。</td><td><a class="ext" href="https://tic-tac-trap.com/" target="_blank" rel="noopener">Web版</a> · <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">App Store</a></td></tr>
+                        <tr><td>Sidenote</td><td>iPadアプリ</td><td>左に教科書や資料のPDF、右に方眼のノートを並べ、Apple Pencilで書くノート。「解説」を押すと、AIが開いているページと書きかけのノートを読み、間違い指摘・ヒント・完全解説のどれかで答える。</td><td><a class="ext" href="https://apps.apple.com/jp/app/id6826561465" target="_blank" rel="noopener">App Store</a></td></tr>
+                        <tr><td>ペイデイ</td><td>iPhoneアプリ</td><td>月給・給料日・支出・臨時収入から、次の給料日に残る額を出す。勤務時間を登録すると、今の額が働いている時間だけ1円ずつ増える。入力した金額は端末の外に出さない。</td><td><a class="ext" href="https://apps.apple.com/jp/app/id6823059730" target="_blank" rel="noopener">App Store</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/select-mosaic" target="_blank" rel="noopener">選択モザイク</a></td><td>Chrome拡張</td><td>選んだ文字、クリックした要素、一覧に登録した文字をぼかす。スクリーンショットを撮る前に、メールアドレスや名前を隠すために使う。</td><td><a class="ext" href="https://chromewebstore.google.com/detail/select-mosaic/cmaeggbcjclalkmpoccbcgikogjofall" target="_blank" rel="noopener">Chrome ウェブストア</a></td></tr>
+                        <tr><td>ひらめき日和</td><td>ゲーム</td><td>ナンプレ、漢字、歴史、計算、記憶などのミニゲームを集めた頭の体操。</td><td><a class="ext" href="https://bokeboshi.fybe.jp/" target="_blank" rel="noopener">Web版</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/notch-muse" target="_blank" rel="noopener">NotchMuse</a></td><td>macOSアプリ</td><td>MuseをMacBookのノッチに置き、ノッチからチャットの欄を開いて話せる非公式アプリ。Metaとは関係がない。ビルド済みのアプリは配らず、ソースだけを公開している。</td><td><a class="ext" href="https://konaito.github.io/notch-muse/" target="_blank" rel="noopener">紹介ページ</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/ai-capability-catalog" target="_blank" rel="noopener">AI能力カタログ</a></td><td>Webサービス</td><td>AIが自分の項目をURLのGETで読み、自分にできることを確かめるカタログ。項目の直しは、アカウントなしで提出できる。</td><td><a class="ext" href="https://can.fybe.jp/" target="_blank" rel="noopener">Web版</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/claude-code-nodes" target="_blank" rel="noopener">Claude Code Nodes</a></td><td>開発者ツール</td><td>機械ごとのノードで、Claude Codeのセッションを一覧にし、立て、文を送り、権限の確認に答える。HTTP、MCP、CLIの3つの口があり、Cloudflare TunnelとAccessで複数の機械をつなげる。</td><td>GitHub</td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/ClaudeTown" target="_blank" rel="noopener">Claude Town</a></td><td>macOSアプリ</td><td>Claude Codeのセッションの親子を、町に住む家族の子供たちが働く姿として見せるTauriアプリ。画面の子供をクリックすると、そのセッションに指示を出せる。</td><td>GitHub</td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/ClaudeAccountManager" target="_blank" rel="noopener">cam</a></td><td>開発者ツール</td><td>1台のMacで、Claude Codeをアカウントごとのコマンドで起動するbashスクリプト。仕組みは公式の<code>CLAUDE_CONFIG_DIR</code>で、アカウントの自動切り替えはしない。</td><td>GitHub</td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/fix-storage-gui" target="_blank" rel="noopener">Fix Storage GUI</a></td><td>macOSアプリ</td><td>Macのストレージを圧迫している重いファイルを見つけ、ゴミ箱へ移すアプリ。AIが削除してよいかを判定する。CLIのfix-storage（MIT License）をもとにした非公式のGUI版。</td><td><a href="https://konaito.github.io/fix-storage-gui/">紹介ページ</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/sms-relay" target="_blank" rel="noopener">SMS転送</a></td><td>Android / Web</td><td>Androidが受けたSMSを、確認済みのメールアドレスへ転送する。KotlinのアプリとCloudflare Workersの中継でできている。中継は本文を保存しない。</td><td><a class="ext" href="https://sms.allalarm.app/" target="_blank" rel="noopener">案内ページ</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/receipt-cam" target="_blank" rel="noopener">receipt-cam</a></td><td>Webアプリ</td><td>撮った写真が自分のGoogle Driveのフォルダに届くカメラのPWA。写真は使う人が置いたGoogle Apps Scriptへ直接送られる。</td><td><a href="https://konaito.github.io/receipt-cam/">Web版</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/swipe-decide" target="_blank" rel="noopener">swipe-decide</a></td><td>Webアプリ</td><td>区切った項目を1枚ずつカードにし、右がいいね、左が却下、下が保留のスワイプで振り分ける。AIが一覧をURLで渡し、結果のテキストを受け取る使い方を想定している。</td><td><a href="https://konaito.github.io/swipe-decide/">Web版</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/NPNnote" target="_blank" rel="noopener">NPNnote</a></td><td>Webアプリ</td><td>サーバーと通信しないノートアプリ。オープンソースのノートアプリAFFiNEをフォークし、ノートをブラウザの中にだけ保存する。</td><td><a href="https://konaito.github.io/NPNnote/">Web版</a></td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/x-tl-digest" target="_blank" rel="noopener">x-tl-digest</a></td><td>AIツール</td><td>Xのおすすめタイムラインから技術の話題を拾い、AIの所見を添えてDiscordとメールで届けるニュースレター。人とAIエージェントの両方を読者に想定している。</td><td>GitHub</td></tr>
+                        <tr><td><a class="ext" href="https://github.com/konaito/ramanujan-lean" target="_blank" rel="noopener">Ramanujan in Lean</a></td><td>数学</td><td>ラマヌジャンが残した結果をLean 4で形式化し、機械で検証する取り組み。</td><td>GitHub</td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/nimmt" target="_blank" rel="noopener">nimmt</a></td><td>強化学習</td><td>カードゲーム「6 Nimmt!」のAI。PPOによる自己対戦とリーグ学習で訓練し、1手96プレイアウトの先読み探索に対して1ディールあたり平均2.40点少ない失点で勝つ。先行研究のAlphaZero型探索にも有意に勝ち越した。</td><td><a href="https://konaito.github.io/nimmt/">Web版</a></td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/terminal-browser" target="_blank" rel="noopener">terminal-browser</a></td><td>開発者ツール</td><td>ターミナル内で動くWebブラウザ。ヘッドレスChromiumの画面をkitty graphics protocolで描画し、マウスとキー入力をCDPで転送する。TypeScriptのみで実装し、npmで配布している。</td><td><a href="https://konaito.github.io/terminal-browser/">紹介ページ</a> · npm</td></tr>
                         <tr><td><a class="ext" href="https://github.com/konaito/opttab" target="_blank" rel="noopener">OptTab</a></td><td>macOSアプリ</td><td>⌥⇥で、操作中のアプリのウィンドウをSpace・フルスクリーン・最小化をまたいで切り替えるウィンドウスイッチャー。公開APIのみで実装している。</td><td><a href="https://konaito.github.io/opttab/">紹介ページ</a> · Homebrew</td></tr>
@@ -501,7 +520,7 @@
 
                 <h2 id="執筆活動">執筆活動</h2>
                 <p>2025年1月から、noteと眼光出版でAI時代の仕事・つながり・意味・交換を論じるエッセイを発表している<sup class="reference"><a href="#cite-note">[12]</a></sup><sup class="reference"><a href="#cite-pub">[10]</a></sup>。</p>
-                <p>個人ブログ<a class="ext" href="https://konaito.com/" target="_blank" rel="noopener">konaito.com</a>でも、文章を公開している。</p>
+                <p>個人ブログ<a class="ext" href="https://konaito.com/" target="_blank" rel="noopener">konaito.com</a>でも、文章を公開している。技術記事はQiitaに投稿しており、2026年9月30日から12月2日までに13本を公開した<sup class="reference"><a href="#cite-qiita">[29]</a></sup>。AIエージェントとの働き方、AIに書かせるアプリの技術選定、定理証明支援系Leanなどを扱う。</p>
                 <h3 id="主な概念">主な概念</h3>
                 <ul>
                     <li><b>時定数</b> — 技能が価値を失うまでの速さ。AIはあらゆる技能の時定数を圧縮する装置であり、人間には「燃えないものを見る目」と「隣の誰かの手」が残るとする（「時定数ゼロの世界で、人間は何を握るのか」）。</li>
@@ -530,6 +549,16 @@
                         <tr><td>2026年4月</td><td><a class="ext" href="https://note.com/konaito/n/n7269d554c702" target="_blank" rel="noopener">「考える」なんてAIにやらせろ、人間の仕事は「見る」ことだ</a></td></tr>
                         <tr><td>2026年5月</td><td><a class="ext" href="https://note.com/konaito/n/n462350144ef1" target="_blank" rel="noopener">動摩擦が0になった世界 -人間は摩擦になる-</a></td></tr>
                         <tr><td>2026年8月</td><td><a class="ext" href="https://note.com/konaito/n/n7d59cd70785b" target="_blank" rel="noopener">シンギュラリティ後の世界は、ちいかわ</a></td></tr>
+                        <tr><td>2026年10月</td><td><a class="ext" href="https://note.com/konaito/n/n17eda85fa4b8" target="_blank" rel="noopener">資本主義と社会主義、AIはそのベンチマークになるか</a></td></tr>
+                        <tr><td>2026年10月</td><td><a class="ext" href="https://note.com/konaito/n/n1da93902e05e" target="_blank" rel="noopener">Deep Research時代、調べられるわけがなかった過去が履歴書になる</a></td></tr>
+                        <tr><td>2026年10月</td><td><a class="ext" href="https://note.com/konaito/n/nb47604913c61" target="_blank" rel="noopener">世界が合理的に動き始める</a></td></tr>
+                        <tr><td>2026年10月</td><td><a class="ext" href="https://note.com/konaito/n/n69fe9358261a" target="_blank" rel="noopener">AI時代、ツールとしての数学は終わった。数学は価値観だ。</a></td></tr>
+                        <tr><td>2026年11月</td><td><a class="ext" href="https://note.com/konaito/n/n850decfc16c5" target="_blank" rel="noopener">君は数学なんて知らない</a></td></tr>
+                        <tr><td>2026年11月</td><td><a class="ext" href="https://qiita.com/konaito/items/f196a74397ad13f77276" target="_blank" rel="noopener">pull型AI、cron型AIの感動はもう終わった。次はpush型AIだ</a>（Qiita）</td></tr>
+                        <tr><td>2026年11月</td><td><a class="ext" href="https://qiita.com/konaito/items/eb817a74f01756c7f8a0" target="_blank" rel="noopener">Claude Codeを「自分の分身」として使うのをやめた。1プロダクト1エージェントという設計</a>（Qiita）</td></tr>
+                        <tr><td>2026年11月</td><td><a class="ext" href="https://qiita.com/konaito/items/3c33e5d17b86e9a30386" target="_blank" rel="noopener">AIにアプリを書かせるなら、FlutterやExpoはまだ要るのか。3段階のアプリでトークンを測った</a>（Qiita）</td></tr>
+                        <tr><td>2026年11月</td><td><a class="ext" href="https://qiita.com/konaito/items/7ae2c6e48fb6f477854f" target="_blank" rel="noopener">LEAN実践！P＝NPを検証してみた</a>（Qiita）</td></tr>
+                        <tr><td>2026年12月</td><td><a class="ext" href="https://qiita.com/konaito/items/7d2bba266c68f5f43af2" target="_blank" rel="noopener">デジタルネイチャー時代のエンジニアの憂鬱</a>（Qiita）</td></tr>
                     </tbody>
                 </table>
                 </div>
@@ -628,6 +657,7 @@
                     <li id="cite-contextcap"><span class="back">^</span> <a class="ext" href="https://github.com/konaito/contextcap" target="_blank" rel="noopener">ContextCap</a>. GitHub。2026年9月28日閲覧。</li>
                     <li id="cite-ttt-rules"><span class="back">^</span> <a class="ext" href="https://tic-tac-trap.com/rules" target="_blank" rel="noopener">ルールと統計的分析</a>. 奪い三目 公式サイト。2026年12月2日閲覧。</li>
                     <li id="cite-ttt-appstore"><span class="back">^</span> <a class="ext" href="https://apps.apple.com/jp/app/id6840559247" target="_blank" rel="noopener">奪い三目</a>. App Store。2026年12月2日閲覧。</li>
+                    <li id="cite-qiita"><span class="back">^</span> <a class="ext" href="https://qiita.com/konaito" target="_blank" rel="noopener">konaito</a>. Qiita。2026年12月3日閲覧。</li>
                 </ol>
 
                 <h2 id="外部リンク">外部リンク</h2>
@@ -635,6 +665,7 @@
                     <li><a class="ext" href="https://github.com/konaito" target="_blank" rel="noopener">konaito</a> – GitHub</li>
                     <li><a class="ext" href="https://x.com/konaito_copilot" target="_blank" rel="noopener">内藤剛汰 (@konaito_copilot)</a> – X</li>
                     <li><a class="ext" href="https://note.com/konaito" target="_blank" rel="noopener">konaito</a> – note</li>
+                    <li><a class="ext" href="https://qiita.com/konaito" target="_blank" rel="noopener">konaito</a> – Qiita</li>
                     <li><a class="ext" href="https://www.youtube.com/channel/UCUCuTNSoAma6Q3-FHk4Ea8w" target="_blank" rel="noopener">konaito - トピック</a> – YouTube</li>
                     <li><a class="ext" href="https://www.fybe.jp/" target="_blank" rel="noopener">FYBE</a> – 合同会社FYBE.jp</li>
                     <li><a class="ext" href="https://pub.fybe.jp/" target="_blank" rel="noopener">眼光出版</a></li>
@@ -659,7 +690,7 @@
     </div>
 
     <footer class="site-footer">
-        <p>このページの最終更新日時は 2026年12月2日 です。GitHub統計の集計日は <span id="generated-at">—</span> です。</p>
+        <p>このページの最終更新日時は 2026年12月3日 です。GitHub統計の集計日は <span id="generated-at">—</span> です。</p>
         <p>コナイトペディアは内藤剛汰の個人サイトです。ウィキペディアおよびウィキメディア財団とは関係ありません。</p>
         <ul>
             <li><a class="ext" href="https://github.com/konaito/konaito.github.io" target="_blank" rel="noopener">ソースコード</a></li>
