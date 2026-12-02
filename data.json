@@ -110,18 +110,18 @@
     },
     {
       "year": 2026,
-      "total": 18531,
+      "total": 18532,
       "partial": true
     }
   ],
   "categories": [
     {
       "id": "ai-agents",
-      "count": 65
+      "count": 62
     },
     {
       "id": "web-saas",
-      "count": 92
+      "count": 93
     },
     {
       "id": "native-apps",
@@ -129,11 +129,11 @@
     },
     {
       "id": "trading",
-      "count": 10
+      "count": 9
     },
     {
       "id": "devtools",
-      "count": 37
+      "count": 36
     },
     {
       "id": "ml",
@@ -149,7 +149,7 @@
     },
     {
       "id": "experiments",
-      "count": 18
+      "count": 22
     }
   ],
   "featured": [
