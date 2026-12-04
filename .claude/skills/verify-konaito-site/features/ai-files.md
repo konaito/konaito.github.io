@@ -17,7 +17,13 @@ AI と検索エンジンがサイトの中身を見つけるためのファイ�
 
 `check_payday.py` が llms.txt、sitemap.xml、鍵ファイルを読み、/payday/ が載っているか、鍵の中身が合っているかを見る。
 
-IndexNow へ送ったかは、送ったときの HTTP ステータス（200 か 202）で見る。送り方は payday-ring の repo の `seo/README.md` にある。
+IndexNow へ送ったかは、送ったときの HTTP ステータス（200 か 202）で見る。鍵ファイルが本番で 200 を返してから、中身を変えた URL だけを送る。
+
+```sh
+curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  -d '{"host":"konaito.github.io","key":"ad61e74e96f8be4128d80d00e96ab62c","keyLocation":"https://konaito.github.io/ad61e74e96f8be4128d80d00e96ab62c.txt","urlList":["https://konaito.github.io/payday/"]}'
+```
 
 ## Gotchas
 
