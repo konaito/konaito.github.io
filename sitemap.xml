@@ -2,22 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://konaito.github.io/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://konaito.github.io/tic-tac-trap/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://konaito.github.io/payday/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://konaito.github.io/english-article-tetris/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://konaito.github.io/codex-notification-bridge/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://konaito.github.io/terminal-browser/</loc>
+    <lastmod>2026-08-02</lastmod>
+  </url>
+  <url>
+    <loc>https://konaito.github.io/opttab/</loc>
+    <lastmod>2026-08-15</lastmod>
   </url>
   <url>
     <loc>https://konaito.github.io/agent-diary/</loc>
     <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
   </url>
 </urlset>

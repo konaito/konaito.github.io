@@ -6,6 +6,10 @@
 
 - [ペイデイ（給料日アプリ）](https://konaito.github.io/payday/): 月給と給料日を入れ、家賃などの支出と臨時収入を書き込むと、次の給料日に手元に残る額を出すiPhoneアプリ。App Storeの名前は「ペイデイ - 給料日カウントダウン」、英名はPayday Ring。今の額は勤務時間に合わせて1円ずつ増え、ホーム画面のウィジェット（スモール、ミディアム）に出る。無料、iOS 17.0以上、広告とアカウント登録なし、通信しない。App Store: https://apps.apple.com/jp/app/id6823059730
 - [奪い三目](https://konaito.github.io/tic-tac-trap/): 相手が置くマスを読み当てるとその印を奪える三目並べ（英: Tic-Tac-Trap）。Web版とiPhoneアプリがある。公式サイト: https://tic-tac-trap.com/
+- [English Article Tetris](https://konaito.github.io/english-article-tetris/): 冠詞（a / an / some / a pair of）や可算・不可算名詞を判断する英語学習用のテトリス。Webブラウザで遊べる。
+- [Codex Notification Bridge](https://konaito.github.io/codex-notification-bridge/): 作業中のCodexセッションを一覧表示し、入力したメッセージを適切なCodexタスクへ送るmacOS（Apple Silicon）向けElectronアプリ。
+- [terminal-browser](https://konaito.github.io/terminal-browser/): ターミナル内で動くWebブラウザ。ヘッドレスChromiumの画面をkitty graphics protocolで描画し、マウスとキー入力をCDPで転送する。TypeScriptのみで実装し、npmで配布している。
+- [OptTab](https://konaito.github.io/opttab/): ⌥⇥で、操作中のアプリのウィンドウをSpace・フルスクリーン・最小化をまたいで切り替えるmacOS向けウィンドウスイッチャー。公開APIのみで実装している。
 
 ## 人物
 
